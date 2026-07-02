@@ -60,6 +60,11 @@ def _now_iso() -> str:
 # Liveness / identity
 # ---------------------------------------------------------------------------
 
+@app.get("/")
+async def root():
+    return {"status": "ok", "service": "vera"}
+
+
 @app.get("/v1/healthz")
 async def healthz() -> Dict[str, Any]:
     return {

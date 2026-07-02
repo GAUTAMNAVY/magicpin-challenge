@@ -1,0 +1,8 @@
+# Vera bot runtime
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27
+
+# LLM provider:
+#   - gemini (default, free tier): needs NO extra package — uses stdlib HTTP.
+#   - anthropic (Claude): uncomment the line below and set ANTHROPIC_API_KEY.
+# anthropic>=0.49

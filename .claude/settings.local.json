@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ' *)",
+      "Bash(python3 *)",
+      "Skill(claude-api)",
+      "Bash(python3 generate_dataset.py --out ./expanded)",
+      "Bash(curl -s -o /dev/null -w \"reachable: HTTP %{http_code} in %{time_total}s\\\\n\" \"https://generativelanguage.googleapis.com/v1beta/models?key=BADKEY\")",
+      "Bash(python3 -c \"import json;print\\(json.dumps\\(json.load\\(open\\('dataset/merchants_seed.json'\\)\\)['merchants'][0]\\)\\)\")",
+      "Bash(curl -s -X POST localhost:8080/v1/context -H 'Content-Type: application/json' -d '{\"scope\":\"merchant\",\"context_id\":\"m_001_drmeera_dentist_delhi\",\"version\":1,\"payload\":__CMDSUB_OUTPUT__,\"delivered_at\":\"x\"}')",
+      "Bash(python3 -c \"import json;print\\(json.dumps\\(json.load\\(open\\('dataset/triggers_seed.json'\\)\\)['triggers'][0]\\)\\)\")",
+      "Bash(curl -s -X POST localhost:8080/v1/context -H 'Content-Type: application/json' -d '{\"scope\":\"trigger\",\"context_id\":\"trg_001_research_digest_dentists\",\"version\":1,\"payload\":__CMDSUB_OUTPUT__,\"delivered_at\":\"x\"}')",
+      "Bash(curl -s -X POST localhost:8080/v1/tick -H 'Content-Type: application/json' -d '{\"now\":\"2026-04-26T10:35:00Z\",\"available_triggers\":[\"trg_001_research_digest_dentists\"]}')",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s localhost:8080/v1/status)",
+      "Bash(python3 -c \"import sys,json;d=json.load\\(sys.stdin\\);print\\('overall:',d['status']\\);print\\({k:\\(v['state'],v['last_latency_ms'],'ok='+str\\(v['ok']\\),'rl='+str\\(v['rate_limited']\\)\\) for k,v in d['providers'].items\\(\\)}\\)\")"
+    ]
+  }
+}
